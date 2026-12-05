@@ -10,7 +10,7 @@ export default function NaijaPrep() {
             <header className="mb-10">
                 <button
                     onClick={() => (window.history.state?.idx > 0 ? navigate(-1) : navigate('/works'))}
-                    className="group inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full border border-white/10 bg-white/5 text-sm font-medium text-text-dim hover:text-white hover:border-white/30 transition-all"
+                    className="group inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full border border-white/15 bg-[#0B0D14]/85 backdrop-blur-md text-sm font-semibold text-white shadow-[0_4px_16px_rgba(0,0,0,0.45)] hover:bg-[#0B0D14] hover:border-white/35 transition-all"
                     aria-label="Back to Works"
                 >
                     <ArrowLeft size={16} className="transition-transform duration-300 group-hover:-translate-x-1" />
@@ -30,7 +30,7 @@ export default function NaijaPrep() {
                 {/* Left column: app identity */}
                 <div className="flex flex-col gap-8">
                     <div className="relative group">
-                        <div className="w-48 h-48 rounded-[32px] bg-gradient-to-br from-[#0f172a] to-[#1e293b] flex items-center justify-center border border-white/10 shadow-2xl overflow-hidden">
+                        <div className="w-48 h-48 rounded-[32px] bg-gradient-to-br from-[#0a2e1a] to-[#123f24] flex items-center justify-center border border-white/10 shadow-2xl overflow-hidden">
                             <img
                                 src="/images/naijaprep-icon.png"
                                 alt="NaijaPrep icon"

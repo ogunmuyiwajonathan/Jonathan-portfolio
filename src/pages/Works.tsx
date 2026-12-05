@@ -93,7 +93,7 @@ const projects: Project[] = [
         image: "/images/naijaprep-icon.png",
         link: "https://github.com/ogunmuyiwajonathan/jamb-utme-prep-offline",
         githubRepo: "https://github.com/ogunmuyiwajonathan/jamb-utme-prep-offline",
-        gradient: "from-[#0f172a] to-[#1e293b]",
+        gradient: "from-[#0a2e1a] to-[#123f24]",
         accentColor: "#3b82f6",
         year: "2026",
         type: "app",
