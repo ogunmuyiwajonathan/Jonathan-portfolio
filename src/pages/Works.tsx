@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { useScrollLock } from '@/hooks/useScrollLock';
 import { ArrowRight, ExternalLink, X, Calendar, Tag } from 'lucide-react';
 import SpotlightCard from '../components/react-bits/SpotlightCard';
 import SplitText from '../components/react-bits/SplitText';
@@ -17,8 +18,9 @@ interface Project {
     gradient: string;
     accentColor: string;
     year: string;
-    type: "web" | "desktop" | "mobile";
+    type: "web" | "desktop" | "mobile" | "app";
     hidden?: boolean;
+    githubRepo?: string;
 }
 
 // The seven legacy cards ship three widths each (-300w / -600w / -full). A project
@@ -79,7 +81,7 @@ const projects: Project[] = [
         title: "Stalworld Media",
         category: "Next.js 16 / React 19 / Tailwind CSS v4",
         description: "A marketing site for a Lagos design, printing and branding studio, with a print catalogue and WhatsApp-first enquiries.",
-        fullDescription: "Stalworld Media is a production marketing site for a Lagos-based creative studio covering design, printing, branding and web solutions. Built on Next.js 16 App Router with React 19 and Tailwind CSS v4, it has five routes — home, services, work, about and contact — plus a /portfolio redirect to /works. Enquiries never hit a backend: the contact form composes a prefilled WhatsApp message or email, so there is nothing extra to host and no lead is lost. A product catalogue driven by a single data file powers both the home carousel (Embla) and the work page grid, so copy and images never diverge. Every content image is served as WebP with lazy loading, taking the heaviest hero from 1.6 MB to 73 KB. Below the lg breakpoint navigation switches to an app-style bottom bar, and the floating WhatsApp button is draggable but clamped away from the header and bottom nav.",
+        fullDescription: "Stalworld Media is a marketing website for a Lagos-based creative studio specializing in design, printing, branding, and web solutions. Built to turn visitors into leads, the site features a streamlined inquiry system that generates pre-filled WhatsApp messages and emails for instant client communication. It includes an interactive portfolio showcase, heavy image optimization for ultra-fast loading on mobile devices, and a responsive, app-style bottom navigation bar for effortless browsing on phones.",
         highlights: [
             "Next.js 16 App Router, React 19 and Tailwind CSS v4 with strict TypeScript",
             "Five routes plus a /portfolio → /works redirect",
@@ -98,7 +100,7 @@ const projects: Project[] = [
         title: "CampusCoin",
         category: "React / Express / MongoDB",
         description: "A full-stack student budget tracker with an AI assistant, built as a TechWiz 7 competition entry.",
-        fullDescription: "CampusCoin is a full-stack student budget tracker built as a TechWiz 7 competition entry. Students log income and expenses manually, set per-category budgets, and get plain-language insights, with no bank linking and no real money handling, making it a private alternative to adult-oriented finance apps. The React 19 frontend uses Tailwind CSS v4, React Router 7 and Recharts 3 and talks to an Express 5 API backed by MongoDB and Mongoose 9. It ships CSV import with per-row validation and whole-batch undo, budget alerts, stored monthly insights, a tips engine ranked by savings impact, four-tier AI categorisation, PDF and image report export, and Rix, a server-side assistant that reads the student's own figures. Sessions are real HTTP-only cookies, passwords are bcrypt-hashed, and the ledger lives in the database rather than the browser.",
+        fullDescription: "CampusCoin is a budgeting app built for students who want to see where their money goes without linking a bank account. It turns manual income and expense logs into clear category budgets, plain-language spending insights, and exportable reports. An in-app assistant answers questions about a student's own figures, and CSV import with batch undo makes bulk entry quick and safe. Account access is protected with secure sessions and hashed passwords.",
         highlights: [
             "Full-stack React 19 + Express 5 + MongoDB with HTTP-only cookie sessions",
             "Rix, an AI assistant that reads the student's own budgets and transactions server-side",
@@ -117,7 +119,7 @@ const projects: Project[] = [
         title: "Dr. Olatoye",
         category: "React / Tailwind CSS",
         description: "A professional landing page for a Nigerian educational consultant serving schools across Nigeria and Ghana.",
-        fullDescription: "Dr. Olatoye is a professional landing page built for an educational consultant with over 30 years of experience serving private schools across Nigeria. The site showcases Dr. Olatoye's services, school growth programmes, teacher training, clinical school diagnosis, and consultancy, alongside an educational materials catalog featuring 40+ authored books. It features an animated hero with rotating taglines and live statistics counters, a comprehensive services showcase, WhatsApp integration for instant client communication and ordering, client testimonials, and multiple conversion touchpoints. Built with React, Tailwind CSS, and Framer Motion, the site uses a professional navy-and-green aesthetic that communicates trust and educational expertise. The layout is fully responsive and mobile-first, optimized for the African market where most users browse on smartphones.",
+        fullDescription: "Dr. Olatoye is a professional website for an educational consultant with over 30 years of experience helping private schools across Nigeria and Ghana. It presents the consultant's services, school growth programmes, teacher training, and a catalogue of more than 40 authored books in one clear, trustworthy place. Visitors can order materials and start a conversation directly over WhatsApp, while live counters and client testimonials build confidence. The layout is designed for smartphones first, where most of the audience browses.",
         highlights: [
             "Animated hero with rotating taglines and live statistics counter",
             "WhatsApp integration for instant client communication and ordering",
@@ -135,7 +137,7 @@ const projects: Project[] = [
         title: "Solibu Stories",
         category: "React / Three.js / Convex",
         description: "A digital story-reading platform for discovering, browsing, and reading books.",
-        fullDescription: "Solibu Stories is a full-stack digital reading platform built with React, TypeScript, and Convex. It features a curated library with search and filtering, an in-browser reading experience with page navigation, immersive 3D book animations powered by Three.js and React Three Fiber, dark and sepia reading themes, an admin panel for managing books and users, and a favorites and reviews system.",
+        fullDescription: "Solibu Stories is a digital reading platform where readers can discover, browse, and enjoy a curated library of books. It offers a searchable catalogue, an in-browser reading experience with smooth page navigation, and comfortable dark and sepia themes for long sessions. Book pages come to life with animated 3D covers, turning a simple reading session into something memorable. An admin area keeps the library organized, while favourites and reviews help readers find their next book.",
         highlights: [
             "3D book animations with Three.js and React Three Fiber",
             "Full-stack architecture with Convex backend and Clerk auth",
@@ -153,7 +155,7 @@ const projects: Project[] = [
         title: "LifeOS",
         category: "React / Productivity App",
         description: "A comprehensive AI-powered life operating system and productivity dashboard.",
-        fullDescription: "LifeOS is an advanced productivity platform and dashboard. It includes various features like a Decision Engine powered by AI, comprehensive habit tracking, task management, journaling, and customizable widgets. Built with modern web technologies, it offers a beautifully designed, responsive, and intuitive interface to help users optimize their daily routines.",
+        fullDescription: "LifeOS is a personal productivity dashboard that brings habit tracking, task management, journaling, and daily planning into one calm workspace. An AI decision engine helps users cut through indecision and focus on what matters today. Customizable widgets let each person shape the dashboard around their own routine. The interface is fast, clean, and built to make everyday planning feel effortless.",
         highlights: ["AI-powered Decision Engine integration", "Advanced habit and task tracking system", "Beautifully designed responsive dashboard", "Supabase authentication and data syncing"],
         image: "/images/lifeos-full.webp",
         link: "https://life-o-system.vercel.app/",
@@ -166,7 +168,7 @@ const projects: Project[] = [
         title: "Belleville Dental Care (DEMO)",
         category: "React / TypeScript",
         description: "A modern platform for a dental clinic featuring appointment scheduling and patient resources.",
-        fullDescription: "Belleville Dental Care is a modern, highly-performant healthcare web application built with React and TypeScript. It features a complete appointment scheduling system, detailed service descriptions, a patient resources section, and a clean professional look that instills confidence in patients. TypeScript was used throughout for type safety and scalability.",
+        fullDescription: "Belleville Dental Care is a personal frontend demo of a dental practice website, built to show how a clinic can attract and reassure patients online. It lets visitors book appointments, browse treatment descriptions, and find patient resources in a calm, professional setting. Every screen is responsive and easy to navigate on a phone, so patients can get the information they need in seconds. It is a demonstration project, not a commissioned clinic website.",
         highlights: ["Built with React and TypeScript for type-safe development", "Appointment scheduling and service description pages", "Patient resources and information hub", "Clean healthcare-grade UI design"],
         image: "/images/belleville-full.webp",
         link: "https://project-belleville-dental.vercel.app/",
@@ -179,7 +181,7 @@ const projects: Project[] = [
         title: "Tasty Crust (DEMO)",
         category: "Tailwind CSS / UI / UX",
         description: "An appetizing and responsive restaurant web application with fluid visual styling.",
-        fullDescription: "Tasty Crust is a fully responsive web application for a bakery and restaurant, designed with a strong focus on UI/UX quality. I used Tailwind CSS to build a pixel-perfect, appetizing interface that draws the user in. The project included menus, booking sections, and a cart experience, all styled for maximum visual appeal and ease of use.",
+        fullDescription: "Tasty Crust is a demonstration restaurant and bakery website designed to make menus, bookings, and ordering feel effortless. It presents dishes and booking options in an appetizing, image-led layout that works just as well on a phone as on a desktop. A simple cart experience lets visitors collect choices before they order. The focus throughout is on speed, clarity, and a look that makes the food the star.",
         highlights: ["Styled with Tailwind CSS for rapid, clean design", "Dedicated menu, booking & cart sections", "Strong UX focus with accessible color contrast", "Mobile-first, fully responsive layout"],
         image: "/images/crust-full.webp",
         link: "https://tasty-crust.vercel.app/",
@@ -192,7 +194,7 @@ const projects: Project[] = [
         title: "Stalworld Tech (DEMO)",
         category: "React.js ",
         description: "A professional landing page and marketing site designed for Stalworld Tech.",
-        fullDescription: "Stalworld Tech is a professional landing page and marketing site I designed and built from the ground up. The goal was to create a clean, modern experience that communicates the company's brand credibility and highlights their services. I focused on optimized conversion flows, responsive design, and smooth visual transitions using React.js.",
+        fullDescription: "Stalworld Tech is a concept marketing site for a technology company, built to show how a clear brand story can turn visitors into enquiries. It explains the company's services, highlights its credibility, and guides readers toward getting in touch. Smooth transitions and a responsive layout keep the experience polished on every screen. It is a personal demonstration project, not a commissioned client site.",
         highlights: ["Built with React.js for a dynamic experience", "Custom responsive UI with smooth transitions", "Optimized for conversions and visual branding", "Deployed live on Vercel"],
         image: "/images/graphic-full.webp",
         link: "https://stalworldtech.vercel.app/",
@@ -205,7 +207,7 @@ const projects: Project[] = [
         title: "Portfolio Website",
         category: "HTML / CSS / JS",
         description: "My very first website a personal portfolio built to kickstart my journey as a developer.",
-        fullDescription: "This was my very first website, marking the beginning of my journey as a developer. I built it from scratch using pure HTML, CSS, and JavaScript, no frameworks, no shortcuts. It taught me the fundamentals of web structure, responsive design, and user experience. This project holds a special place as the foundation of everything I've built since.",
+        fullDescription: "This was my very first website, built to introduce myself when I was starting out as a developer. It is a simple, fast personal portfolio that presents who I am and what I do without relying on any framework. Building it from scratch taught me the fundamentals of web structure, responsive design, and user experience. It remains the foundation that every later project has built on.",
         highlights: ["First-ever website built from scratch", "Pure HTML, CSS & JavaScript, no frameworks", "Responsive layout for all screen sizes", "Deployed and live on Vercel"],
         image: "/images/port-full.webp",
         link: "https://port-murex-tau.vercel.app/",
@@ -214,14 +216,34 @@ const projects: Project[] = [
         year: "2025",
         type: "web"
     },
-    ...desktopPlaceholders,
+        {
+        title: "NaijaPrep",
+        category: "Native Android · JAMB UTME Prep",
+        description: "Offline-first exam prep app for Nigerian JAMB UTME candidates, with real past questions, topic study guides, mistake tracking, and an AI tutor — no login, no ads, and no data needed after install.",
+        fullDescription: "NaijaPrep is an offline exam prep app for Nigerian students taking the JAMB UTME. It bundles thousands of real past questions and timed practice exams that reproduce the real test, so students can study anywhere without internet access or an account. Topic guides, mistake tracking, flashcards, and a 16-week plan keep preparation organized. An AI tutor explains answers using a student's own API keys, which stay private on the device.",
+        highlights: [
+            "Offline-first native Android app — no login, no ads, no backend",
+            "Thousands of real past questions with timed CBT exam mode",
+            "Topic study guides, mistake bank, flashcards, streaks, and a 16-week plan",
+            "AI tutor with user-provided API keys, stored locally on device",
+            "Silent update check via GitHub Releases with automatic APK installer handoff"
+        ],
+        image: "/images/naijaprep-icon.png",
+        link: "https://github.com/ogunmuyiwajonathan/jamb-utme-prep-offline",
+        githubRepo: "https://github.com/ogunmuyiwajonathan/jamb-utme-prep-offline",
+        gradient: "from-[#0f172a] to-[#1e293b]",
+        accentColor: "#3b82f6",
+        year: "2026",
+        type: "app",
+        hidden: false
+    },        ...desktopPlaceholders,
     ...mobilePlaceholders
 ];
 
 export default function Works() {
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
     const [isLoading, setIsLoading] = useState(true);
-    const [filter, setFilter] = useState<"all" | "web" | "desktop" | "mobile">("all");
+    const [filter, setFilter] = useState<"all" | "web" | "app">("all");
 
     usePageTitle('Works');
     useEffect(() => {
@@ -247,15 +269,8 @@ export default function Works() {
         }
     }, [filter, visibleProjects.length]);
 
-    // Prevent body scroll when modal is open
-    useEffect(() => {
-        if (selectedProject) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = '';
-        }
-        return () => { document.body.style.overflow = ''; };
-    }, [selectedProject]);
+    // Lock page scroll while the details overlay is open
+    useScrollLock(!!selectedProject);
 
     return (
         <div className="pt-10 mb-[60px]">
@@ -279,7 +294,7 @@ export default function Works() {
 
             {/* Project type filter — segmented tabs, only shown for types with visible projects */}
             <div className="flex flex-wrap items-center gap-2 mb-8" role="tablist" aria-label="Filter projects by type">
-                {(["all", "web", "desktop", "mobile"] as const).map((t) => (
+                {(["all", "web", "app"] as const).map((t) => (
                     (t === "all" || typesPresent.includes(t)) && (
                         <button
                             key={t}
@@ -360,7 +375,7 @@ export default function Works() {
                                     >
                                         <span className="relative z-10 flex items-center gap-2 transition-transform duration-300 group-hover/btn:translate-x-1">
                                             <ExternalLink size={14} className="transition-transform duration-300 group-hover/btn:rotate-[-12deg] group-hover/btn:scale-110" />
-                                            View Website
+                                            {project.type === "app" ? "GitHub Repo" : "View Website"}
                                         </span>
                                         <span
                                             className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 ease-in-out pointer-events-none"
@@ -370,7 +385,7 @@ export default function Works() {
                                         />
                                     </a>
                                     <button
-                                        onClick={() => setSelectedProject(project)}
+                                        onClick={() => { if (project.type === "app") { window.location.href = "/works/naijaprep"; } else { setSelectedProject(project); } }}
                                         className="relative flex items-center justify-center sm:justify-start gap-2 px-5 min-h-[44px] py-2.5 border border-white/10 text-text-dim rounded-full text-[0.85rem] sm:text-[0.8rem] font-bold transition-all duration-300 hover:border-white/30 hover:text-foreground hover:scale-105 cursor-pointer overflow-hidden group/btn"
                                     >
                                         <span className="relative z-10 flex items-center gap-2 transition-transform duration-300 group-hover/btn:translate-x-1">
@@ -495,3 +510,18 @@ export default function Works() {
         </div>
     );
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

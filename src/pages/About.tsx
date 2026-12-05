@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import {
     Sparkles,
     Bot,
@@ -23,6 +23,7 @@ import {
 import { FaReact, FaJava, FaFigma, FaHtml5, FaNodeJs } from 'react-icons/fa';
 import { SiTailwindcss, SiMysql, SiTypescript, SiMongodb, SiJavascript, SiNextdotjs,SiPython, SiDart, SiFlutter, SiElectron } from 'react-icons/si';
 import { TbBrandReactNative } from 'react-icons/tb';
+import { useScrollLock } from '@/hooks/useScrollLock';
 import SpotlightCard from '../components/react-bits/SpotlightCard';
 import BlurText from '../components/react-bits/BlurText';
 import Skeleton from '../components/Skeleton';
@@ -72,16 +73,8 @@ export default function About() {
         }
     }, [experienceExpanded]);
 
-    useEffect(() => {
-        if (educationExpanded || experienceExpanded) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = '';
-        }
-        return () => {
-            document.body.style.overflow = '';
-        };
-    }, [educationExpanded, experienceExpanded]);
+    // Lock page scroll while a detail overlay is open
+    useScrollLock(educationExpanded || experienceExpanded || summaryExpanded);
 
     const SKILLS_LIMIT = 15;
 
@@ -568,6 +561,7 @@ export default function About() {
 
                 {/* Resume Card */}
                 <ScrollReveal direction="up" delay={0.1} className="lg:col-span-1">
+                <a href="/Jonathan_Ogunmuyiwa_CV.pdf" download="Jonathan_Ogunmuyiwa_CV.pdf" className="block h-full group cursor-pointer">
                 <SpotlightCard className="card h-full">
                     <div className="text-[0.75rem] font-semibold text-text-dim tracking-[1.5px] mb-[20px] flex items-center gap-[8px]">
                         <BookOpen size={14} /> DOCUMENTS
@@ -575,18 +569,15 @@ export default function About() {
                     <div className="text-center opacity-20 text-[1.4rem] italic mt-[10px] font-bold">
                         Jonathan. OG
                     </div>
-                    <a
-                        href="/Jonathan_Ogunmuyiwa_CV.pdf"
-                        download="Jonathan_Ogunmuyiwa_CV.pdf"
-                        className="flex justify-between items-center mt-auto pt-[20px] border-t border-border-color group"
-                    >
+                    <div className="flex justify-between items-center mt-auto pt-[20px] border-t border-border-color">
                         <div>
                             <span className="text-[0.65rem] text-text-dim uppercase tracking-[1px]">Download</span>
                             <p className="font-semibold text-[0.9rem] group-hover:text-accent-blue transition-colors">Detailed CV</p>
                         </div>
                         <ArrowRight className="text-text-dim transition-all duration-300 group-hover:translate-x-1" />
-                    </a>
+                    </div>
                 </SpotlightCard>
+                </a>
                 </ScrollReveal>
 
                 {/* Philosophy Card */}
@@ -657,3 +648,5 @@ export default function About() {
         </>
     );
 }
+
+

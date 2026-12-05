@@ -1,9 +1,10 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import About from './pages/About';
 import Works from './pages/Works';
+import NaijaPrep from './pages/NaijaPrep';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
 import LoadingScreen from './components/LoadingScreen';
@@ -47,6 +48,7 @@ function App() {
             <Route index element={<Home />} />
             <Route path="about" element={<About />} />
             <Route path="works" element={<Works />} />
+            <Route path="works/naijaprep" element={<NaijaPrep />} />
             <Route path="contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Route>
@@ -57,3 +59,4 @@ function App() {
 }
 
 export default App;
+

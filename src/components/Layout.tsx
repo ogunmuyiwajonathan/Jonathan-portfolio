@@ -32,7 +32,7 @@ export default function Layout() {
     return (
         <div className="container relative min-h-screen">
             <div className="fixed inset-0 z-[-1] pointer-events-none">
-                {/* Realistic Earth â€” top-left corner, shiny and glowing */}
+                {/* Realistic Earth — top-left corner, shiny and glowing */}
                 <div 
                     className="absolute top-[-15vw] left-[-10vw] w-[45vw] -z-20 h-[45vw] overflow-hidden"
                     style={{

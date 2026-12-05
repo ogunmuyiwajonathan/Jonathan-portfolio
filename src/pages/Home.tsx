@@ -1,10 +1,10 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import {
     ShieldCheck, FolderKanban, ArrowUpRight, Sparkle,
     Code2, Palette, Zap, Globe, Database, Smartphone
 } from 'lucide-react';
 import { FaNodeJs, FaReact } from 'react-icons/fa';
-import { SiTailwindcss, SiJavascript, SiFlutter, SiMongodb, SiElectron } from 'react-icons/si';
+import { SiJavascript, SiFlutter, SiMongodb, SiElectron } from 'react-icons/si';
 import { Linkedin, Github } from 'lucide-react';
 import SpotlightCard from '@/components/react-bits/SpotlightCard';
 import SplitText from '@/components/react-bits/SplitText';
@@ -17,7 +17,6 @@ import { useState, useEffect } from 'react';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
 const techStack = [
-    { icon: <SiTailwindcss size={30} />, label: 'Tailwind', color: 'text-[#38bdf8]' },
     { icon: <SiJavascript size={30} />, label: 'JavaScript', color: 'text-[#f7df1e]' },
     { icon: <FaReact size={30} />, label: 'React', color: 'text-[#61dafb]' },
     { icon: <SiMongodb size={30} className="text-[#00ed64]" />, label: "MongoDB", title:"MongoDB" },
@@ -201,7 +200,7 @@ export default function Home() {
                         </Link>
                     </ScrollReveal>
 
-                    {/* Marquee â€” col-span-2 sits beside the hero's second row */}
+                    {/* Marquee — col-span-2 sits beside the hero's second row */}
                     <SpotlightCard className="card md:col-span-2 lg:col-span-full py-4 px-8 rounded-full overflow-hidden self-center">
                         <Marquee pauseOnHover className="marquee-fade">
                             {marqueeItems.map((text) => (
@@ -287,7 +286,7 @@ export default function Home() {
                         <SpotlightCard className="p-8 flex flex-col justify-center gap-7 h-full">
                             {[
                                 { end: 4, suffix: '+', label: 'Years of Impact' },
-                                { end: 10, suffix: '+', label: 'Live Deployments' },
+                                { end: 12, suffix: '+', label: 'Live Deployments' },
                             ].map(({ end, suffix, label }) => (
                                 <div key={label}>
                                     <h3 className="text-4xl font-bold text-foreground leading-none tracking-tight">
@@ -385,3 +384,4 @@ export default function Home() {
         </div>
     );
 }
+
