@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useScrollLock } from '@/hooks/useScrollLock';
 import { ArrowRight, ExternalLink, X, Calendar, Tag } from 'lucide-react';
@@ -77,6 +78,27 @@ const mobilePlaceholders: Project[] = [
 ];
 
 const projects: Project[] = [
+    {
+        title: "NaijaPrep",
+        category: "Native Android · JAMB UTME Prep",
+        description: "Offline-first exam prep app for Nigerian JAMB UTME candidates, with real past questions, topic study guides, mistake tracking, and an AI tutor — no login, no ads, and no data needed after install.",
+        fullDescription: "NaijaPrep is an offline exam prep app for Nigerian students taking the JAMB UTME. It bundles thousands of real past questions and timed practice exams that reproduce the real test, so students can study anywhere without internet access or an account. Topic guides, mistake tracking, flashcards, and a 16-week plan keep preparation organized. An AI tutor explains answers using a student's own API keys, which stay private on the device.",
+        highlights: [
+            "Offline-first native Android app — no login, no ads, no backend",
+            "Thousands of real past questions with timed CBT exam mode",
+            "Topic study guides, mistake bank, flashcards, streaks, and a 16-week plan",
+            "AI tutor with user-provided API keys, stored locally on device",
+            "Silent update check via GitHub Releases with automatic APK installer handoff"
+        ],
+        image: "/images/naijaprep-icon.png",
+        link: "https://github.com/ogunmuyiwajonathan/jamb-utme-prep-offline",
+        githubRepo: "https://github.com/ogunmuyiwajonathan/jamb-utme-prep-offline",
+        gradient: "from-[#0f172a] to-[#1e293b]",
+        accentColor: "#3b82f6",
+        year: "2026",
+        type: "app",
+        hidden: false
+    },
     {
         title: "Stalworld Media",
         category: "Next.js 16 / React 19 / Tailwind CSS v4",
@@ -215,32 +237,12 @@ const projects: Project[] = [
         accentColor: "#6b7280",
         year: "2025",
         type: "web"
-    },
-        {
-        title: "NaijaPrep",
-        category: "Native Android · JAMB UTME Prep",
-        description: "Offline-first exam prep app for Nigerian JAMB UTME candidates, with real past questions, topic study guides, mistake tracking, and an AI tutor — no login, no ads, and no data needed after install.",
-        fullDescription: "NaijaPrep is an offline exam prep app for Nigerian students taking the JAMB UTME. It bundles thousands of real past questions and timed practice exams that reproduce the real test, so students can study anywhere without internet access or an account. Topic guides, mistake tracking, flashcards, and a 16-week plan keep preparation organized. An AI tutor explains answers using a student's own API keys, which stay private on the device.",
-        highlights: [
-            "Offline-first native Android app — no login, no ads, no backend",
-            "Thousands of real past questions with timed CBT exam mode",
-            "Topic study guides, mistake bank, flashcards, streaks, and a 16-week plan",
-            "AI tutor with user-provided API keys, stored locally on device",
-            "Silent update check via GitHub Releases with automatic APK installer handoff"
-        ],
-        image: "/images/naijaprep-icon.png",
-        link: "https://github.com/ogunmuyiwajonathan/jamb-utme-prep-offline",
-        githubRepo: "https://github.com/ogunmuyiwajonathan/jamb-utme-prep-offline",
-        gradient: "from-[#0f172a] to-[#1e293b]",
-        accentColor: "#3b82f6",
-        year: "2026",
-        type: "app",
-        hidden: false
     },        ...desktopPlaceholders,
     ...mobilePlaceholders
 ];
 
 export default function Works() {
+    const navigate = useNavigate();
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [filter, setFilter] = useState<"all" | "web" | "app">("all");
@@ -385,7 +387,7 @@ export default function Works() {
                                         />
                                     </a>
                                     <button
-                                        onClick={() => { if (project.type === "app") { window.location.href = "/works/naijaprep"; } else { setSelectedProject(project); } }}
+                                        onClick={() => { if (project.type === "app") { navigate("/works/naijaprep"); } else { setSelectedProject(project); } }}
                                         className="relative flex items-center justify-center sm:justify-start gap-2 px-5 min-h-[44px] py-2.5 border border-white/10 text-text-dim rounded-full text-[0.85rem] sm:text-[0.8rem] font-bold transition-all duration-300 hover:border-white/30 hover:text-foreground hover:scale-105 cursor-pointer overflow-hidden group/btn"
                                     >
                                         <span className="relative z-10 flex items-center gap-2 transition-transform duration-300 group-hover/btn:translate-x-1">

@@ -1,10 +1,21 @@
-﻿import { Download, Link as LinkIcon, Smartphone } from 'lucide-react';
+﻿import { ArrowLeft, Download, Github, Smartphone } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import SplitText from '../components/react-bits/SplitText';
 
 export default function NaijaPrep() {
+    const navigate = useNavigate();
+
     return (
         <div className="pt-10 mb-[60px]">
             <header className="mb-10">
+                <button
+                    onClick={() => (window.history.state?.idx > 0 ? navigate(-1) : navigate('/works'))}
+                    className="group inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full border border-white/10 bg-white/5 text-sm font-medium text-text-dim hover:text-white hover:border-white/30 transition-all"
+                    aria-label="Back to Works"
+                >
+                    <ArrowLeft size={16} className="transition-transform duration-300 group-hover:-translate-x-1" />
+                    Back to Works
+                </button>
                 <SplitText
                     text="NaijaPrep — Offline JAMB UTME Prep"
                     className="text-[clamp(2.2rem,5vw,4rem)] font-bold tracking-tight leading-[1.1] text-foreground"
@@ -28,7 +39,7 @@ export default function NaijaPrep() {
                                 className="w-full h-full object-cover"
                             />
                         </div>
-                        <div className="absolute -bottom-6 -right-6 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#111] border border-white/10 backdrop-blur text-sm font-semibold text-accent-blue shadow-lg">
+                        <div className="absolute -bottom-6 right-0 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#111] border border-white/10 backdrop-blur text-sm font-semibold text-accent-blue shadow-lg">
                             <Smartphone size={16} /> Native Android
                         </div>
                     </div>
@@ -52,7 +63,7 @@ export default function NaijaPrep() {
                             style={{ backgroundColor: '#3b82f6' }}
                         >
                             <span className="relative z-10 flex items-center gap-2 transition-transform duration-300 group-hover/btn:translate-x-1">
-                                <Download size={16} className="transition-transform duration-300 group-hover/btn:rotate-[-12deg] group-hover/btn:scale-110" />
+                                <Github size={16} className="transition-transform duration-300 group-hover/btn:rotate-[-12deg] group-hover/btn:scale-110" />
                                 GitHub Repo
                             </span>
                             <span
@@ -70,7 +81,7 @@ export default function NaijaPrep() {
                             className="relative flex items-center justify-center gap-2 px-5 py-3 border border-white/10 text-white rounded-full font-bold text-[0.9rem] transition-all hover:border-white/30 hover:scale-[1.02] cursor-pointer overflow-hidden group/btn"
                         >
                             <span className="relative z-10 flex items-center gap-2 transition-transform duration-300 group-hover/btn:translate-x-1">
-                                <LinkIcon size={16} className="transition-transform duration-300 group-hover/btn:rotate-[-12deg] group-hover/btn:scale-110" />
+                                <Download size={16} className="transition-transform duration-300 group-hover/btn:rotate-[-12deg] group-hover/btn:scale-110" />
                                 Releases & APK
                             </span>
                             <span
