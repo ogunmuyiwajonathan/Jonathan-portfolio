@@ -46,7 +46,7 @@ export default function NaijaPrep() {
 
                     <div className="flex flex-col gap-3">
                         <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-medium text-text-dim uppercase tracking-[1.5px]">
-                            <span className="w-2 h-2 rounded-full bg-[#3b82f6]" /> 2026 · JAMB UTME Prep
+                            <span className="w-2 h-2 rounded-full bg-[#16a34a]" /> 2026 · JAMB UTME Prep
                         </div>
                         <h2 className="text-[1.5rem] font-bold text-white mb-2">Offline-first exam prep</h2>
                         <p className="text-text-dim leading-relaxed">
@@ -60,7 +60,7 @@ export default function NaijaPrep() {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="relative flex items-center justify-center gap-2 px-5 py-3 text-white rounded-full font-bold text-[0.9rem] transition-all hover:scale-[1.02] overflow-hidden group/btn shadow-lg shadow-black/20 hover:shadow-xl hover:shadow-black/30"
-                            style={{ backgroundColor: '#3b82f6' }}
+                            style={{ backgroundColor: '#16a34a' }}
                         >
                             <span className="relative z-10 flex items-center gap-2 transition-transform duration-300 group-hover/btn:translate-x-1">
                                 <Github size={16} className="transition-transform duration-300 group-hover/btn:rotate-[-12deg] group-hover/btn:scale-110" />

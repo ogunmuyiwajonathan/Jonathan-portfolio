@@ -94,7 +94,7 @@ const projects: Project[] = [
         link: "https://github.com/ogunmuyiwajonathan/jamb-utme-prep-offline",
         githubRepo: "https://github.com/ogunmuyiwajonathan/jamb-utme-prep-offline",
         gradient: "from-[#0a2e1a] to-[#123f24]",
-        accentColor: "#3b82f6",
+        accentColor: "#16a34a",
         year: "2026",
         type: "app",
         hidden: false
