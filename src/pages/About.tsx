@@ -402,7 +402,7 @@ export default function About() {
                             }`}
                         >
                             <div className="border-l-2 border-accent-blue pl-4">
-                                <div className="text-text-dim text-[0.85rem] mb-[4px] font-medium">2024 - 2027</div>
+                                <div className="text-text-dim text-[0.85rem] mb-[4px] font-medium">2025 - 2027</div>
                                 <div className="font-semibold text-[1.1rem] text-white">ADSE, Advanced Software Engineering</div>
                                 <div className="text-text-dim text-[0.9rem] mt-[2px] leading-relaxed">
                                     Currently pursuing a Diploma in Software Development and Artificial Intelligence at Aptech Computer Education.
