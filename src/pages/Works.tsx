@@ -32,30 +32,9 @@ function cardSrcSet(image: string): string | undefined {
     return `${image.replace('-full.', '-300w.')} 300w, ${image.replace('-full.', '-600w.')} 600w, ${image} 1024w`;
 }
 
-// Placeholder entries for desktop and mobile projects — NOT rendered on the live
+// Placeholder entry for a mobile project — NOT rendered on the live
 // site (hidden: true). Fill in the real details and delete the hidden flag to
-// enable them; they will then appear under their filter tab.
-const desktopPlaceholders: Project[] = [
-    {
-        title: "Desktop Project Placeholder",
-        category: "Electron / Desktop App",
-        description: "TODO: one-line description of the desktop application.",
-        fullDescription: "TODO: full description — what the app does, why it was built, the stack, and your role.",
-        highlights: [
-            "TODO: key feature 1",
-            "TODO: key feature 2",
-            "TODO: key feature 3"
-        ],
-        image: "/images/TODO-desktop-screenshot.webp",
-        link: "TODO: live/store/demo link or remove this field usage",
-        gradient: "from-[#1e293b] to-[#0f172a]",
-        accentColor: "#38bdf8",
-        year: "TODO",
-        type: "desktop",
-        hidden: true
-    }
-];
-
+// enable it; it will then appear under its filter tab.
 const mobilePlaceholders: Project[] = [
     {
         title: "Mobile Project Placeholder",
@@ -78,6 +57,43 @@ const mobilePlaceholders: Project[] = [
 ];
 
 const projects: Project[] = [
+    {
+        title: "YomuVerse",
+        category: "Electron / Desktop App · Windows",
+        description: "A downloadable Windows desktop manga reader — library, discover, updates, offline downloads, and a focused reader. Local-first, no account needed.",
+        fullDescription: "YomuVerse is a downloadable desktop manga reader for Windows 10 and 11, built with Electron, React, TypeScript, and SQLite over a local engine. Readers organize their library with categories and continue-reading, discover titles from community extension sources, follow new chapters in Updates, and download chapters to read fully offline — downloaded titles keep their details, covers, and reading progress with no network and no account. The reader supports vertical and paged modes, auto-scroll, and per-title settings, all stored locally on the user's own computer.",
+        highlights: [
+            "Downloadable Windows desktop app — Electron, React, TypeScript, and SQLite",
+            "Library, Discover, Updates, Recent, Downloads, and Statistics in one workspace",
+            "Download chapters for offline reading; progress and covers stay on the device",
+            "Install more manga sources from community extension repositories",
+            "Reader with vertical/paged modes, auto-scroll, and per-title settings"
+        ],
+        image: "/images/yomuverse.webp",
+        link: "https://yomuverse.vercel.app",
+        gradient: "from-[#070b26] to-[#1c2658]",
+        accentColor: "#6d7dff",
+        year: "2026",
+        type: "desktop"
+    },
+    {
+        title: "YomuVerse Website",
+        category: "React / Vite / Tailwind CSS",
+        description: "The product website where you can preview the YomuVerse app and download it for Windows — interactive tour, real screenshots and video, and setup guides.",
+        fullDescription: "YomuVerse Website is the live product site for the downloadable YomuVerse manga reader app. It presents the desktop app with an interactive tour of eleven real screens, live in-app video clips, and step-by-step setup and source guides that mirror the app's first-run flow. Visitors can see exactly what the Windows app does — library, discovery, offline downloads, and the reader — then download the installer straight from the site. The build is performance-tuned: below-fold sections load lazily, images ship in responsive tiers, and the initial bundle gzip fell from about 46kB to 27kB.",
+        highlights: [
+            "Live website for the downloadable YomuVerse Windows app",
+            "Interactive tour of the app's real screens, plus in-app video clips",
+            "Setup walkthrough and source guides matching the app's first-run flow",
+            "Lazy-loaded sections cut initial JS gzip from ~46kB to ~27kB"
+        ],
+        image: "/images/yomuverse-site.webp",
+        link: "https://yomuverse.vercel.app",
+        gradient: "from-[#0a1130] to-[#33408c]",
+        accentColor: "#5568e8",
+        year: "2026",
+        type: "web"
+    },
     {
         title: "NaijaPrep",
         category: "Native Android · JAMB UTME Prep",
@@ -237,7 +253,7 @@ const projects: Project[] = [
         accentColor: "#6b7280",
         year: "2025",
         type: "web"
-    },        ...desktopPlaceholders,
+    },
     ...mobilePlaceholders
 ];
 
@@ -245,7 +261,7 @@ export default function Works() {
     const navigate = useNavigate();
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
     const [isLoading, setIsLoading] = useState(true);
-    const [filter, setFilter] = useState<"all" | "web" | "app">("all");
+    const [filter, setFilter] = useState<"all" | "web" | "app" | "desktop">("all");
 
     usePageTitle('Works');
     useEffect(() => {
@@ -296,7 +312,7 @@ export default function Works() {
 
             {/* Project type filter — segmented tabs, only shown for types with visible projects */}
             <div className="flex flex-wrap items-center gap-2 mb-8" role="tablist" aria-label="Filter projects by type">
-                {(["all", "web", "app"] as const).map((t) => (
+                {(["all", "web", "app", "desktop"] as const).map((t) => (
                     (t === "all" || typesPresent.includes(t)) && (
                         <button
                             key={t}
@@ -377,7 +393,7 @@ export default function Works() {
                                     >
                                         <span className="relative z-10 flex items-center gap-2 transition-transform duration-300 group-hover/btn:translate-x-1">
                                             <ExternalLink size={14} className="transition-transform duration-300 group-hover/btn:rotate-[-12deg] group-hover/btn:scale-110" />
-                                            {project.type === "app" ? "GitHub Repo" : "View Website"}
+                                            {project.type === "app" ? "GitHub Repo" : project.type === "desktop" ? "Download App" : "View Website"}
                                         </span>
                                         <span
                                             className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 ease-in-out pointer-events-none"
