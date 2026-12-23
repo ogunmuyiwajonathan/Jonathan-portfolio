@@ -5,6 +5,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Works from './pages/Works';
 import NaijaPrep from './pages/NaijaPrep';
+import ProjectDetail from './pages/ProjectDetail';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
 import LoadingScreen from './components/LoadingScreen';
@@ -49,6 +50,7 @@ function App() {
             <Route path="about" element={<About />} />
             <Route path="works" element={<Works />} />
             <Route path="works/naijaprep" element={<NaijaPrep />} />
+            <Route path="works/:slug" element={<ProjectDetail />} />
             <Route path="contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Route>

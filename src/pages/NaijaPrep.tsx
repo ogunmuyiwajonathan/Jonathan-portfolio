@@ -10,7 +10,7 @@ export default function NaijaPrep() {
             <header className="mb-10">
                 <button
                     onClick={() => (window.history.state?.idx > 0 ? navigate(-1) : navigate('/works'))}
-                    className="group inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full border border-white/15 bg-[#0B0D14]/85 backdrop-blur-md text-sm font-semibold text-white shadow-[0_4px_16px_rgba(0,0,0,0.45)] hover:bg-[#0B0D14] hover:border-white/35 transition-all"
+                    className="group inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full border border-white/15 bg-[#0B0D14]/85 backdrop-blur-xl text-sm font-semibold text-white shadow-[0_4px_16px_rgba(0,0,0,0.45)] hover:bg-[#0B0D14] hover:border-white/35 transition-all"
                     aria-label="Back to Works"
                 >
                     <ArrowLeft size={16} className="transition-transform duration-300 group-hover:-translate-x-1" />
@@ -39,13 +39,13 @@ export default function NaijaPrep() {
                                 className="w-full h-full object-cover"
                             />
                         </div>
-                        <div className="absolute -bottom-6 right-0 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#111] border border-white/10 backdrop-blur text-sm font-semibold text-accent-blue shadow-lg">
+                        <div className="absolute -bottom-6 right-0 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0B0D14]/70 border border-white/15 backdrop-blur-xl text-sm font-semibold text-accent-blue shadow-lg">
                             <Smartphone size={16} /> Native Android
                         </div>
                     </div>
 
                     <div className="flex flex-col gap-3">
-                        <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-medium text-text-dim uppercase tracking-[1.5px]">
+                        <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#0B0D14]/45 backdrop-blur-xl border border-white/15 text-xs font-medium text-white/85 uppercase tracking-[1.5px] shadow-[0_4px_16px_rgba(0,0,0,0.35)]">
                             <span className="w-2 h-2 rounded-full bg-[#16a34a]" /> 2026 · JAMB UTME Prep
                         </div>
                         <h2 className="text-[1.5rem] font-bold text-white mb-2">Offline-first exam prep</h2>
@@ -132,11 +132,11 @@ export default function NaijaPrep() {
                     <div className="bg-[#111] border border-white/10 rounded-[24px] p-6 shadow-lg mt-auto">
                         <h3 className="font-bold text-white mb-4 text-[1.1rem]">Stack</h3>
                         <div className="flex flex-wrap gap-2">
-                            <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-text-dim">Kotlin</span>
-                            <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-text-dim">Jetpack Compose</span>
-                            <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-text-dim">Room · DataStore</span>
-                            <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-text-dim">Retrofit · WorkManager</span>
-                            <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-text-dim">Gemini / OpenRouter</span>
+                            <span className="px-3 py-1 rounded-full bg-[#0B0D14]/45 backdrop-blur-xl border border-white/15 text-xs text-white/85">Kotlin</span>
+                            <span className="px-3 py-1 rounded-full bg-[#0B0D14]/45 backdrop-blur-xl border border-white/15 text-xs text-white/85">Jetpack Compose</span>
+                            <span className="px-3 py-1 rounded-full bg-[#0B0D14]/45 backdrop-blur-xl border border-white/15 text-xs text-white/85">Room · DataStore</span>
+                            <span className="px-3 py-1 rounded-full bg-[#0B0D14]/45 backdrop-blur-xl border border-white/15 text-xs text-white/85">Retrofit · WorkManager</span>
+                            <span className="px-3 py-1 rounded-full bg-[#0B0D14]/45 backdrop-blur-xl border border-white/15 text-xs text-white/85">Gemini / OpenRouter</span>
                         </div>
                     </div>
                 </div>
