@@ -90,6 +90,24 @@ export const projects: Project[] = [
         type: "desktop"
     },
     {
+        title: "YomuVerse Website",
+        category: "React / Vite / Tailwind CSS",
+        description: "The product website where you can preview the YomuVerse app and download it for Windows — interactive tour, real screenshots and video, and setup guides.",
+        fullDescription: "YomuVerse Website is the live product site for the downloadable YomuVerse manga reader app. It presents the desktop app with an interactive tour of eleven real screens, live in-app video clips, and step-by-step setup and source guides that mirror the app's first-run flow. Visitors can see exactly what the Windows app does — library, discovery, offline downloads, and the reader — then download the installer straight from the site. The build is performance-tuned: below-fold sections load lazily, images ship in responsive tiers, and the initial bundle gzip fell from about 46kB to 27kB.",
+        highlights: [
+            "Live website for the downloadable YomuVerse Windows app",
+            "Interactive tour of the app's real screens, plus in-app video clips",
+            "Setup walkthrough and source guides matching the app's first-run flow",
+            "Lazy-loaded sections cut initial JS gzip from ~46kB to ~27kB"
+        ],
+        image: "/images/yomuverse-site.webp",
+        link: "https://yomuverse.vercel.app",
+        gradient: "from-[#0a1130] to-[#33408c]",
+        accentColor: "#5568e8",
+        year: "2026",
+        type: "web"
+    },
+    {
         title: "NaijaPrep",
         category: "Native Android · JAMB UTME Prep",
         description: "Offline-first Android app for Nigerian JAMB UTME candidates — all 8 subjects, 11,450+ real past questions from 2001–2025, a full 180-question CBT mock scored /400, and an AI Study Coach that runs on the student's own API keys.",
@@ -109,24 +127,6 @@ export const projects: Project[] = [
         year: "2026",
         type: "app",
         hidden: false
-    },
-    {
-        title: "YomuVerse Website",
-        category: "React / Vite / Tailwind CSS",
-        description: "The product website where you can preview the YomuVerse app and download it for Windows — interactive tour, real screenshots and video, and setup guides.",
-        fullDescription: "YomuVerse Website is the live product site for the downloadable YomuVerse manga reader app. It presents the desktop app with an interactive tour of eleven real screens, live in-app video clips, and step-by-step setup and source guides that mirror the app's first-run flow. Visitors can see exactly what the Windows app does — library, discovery, offline downloads, and the reader — then download the installer straight from the site. The build is performance-tuned: below-fold sections load lazily, images ship in responsive tiers, and the initial bundle gzip fell from about 46kB to 27kB.",
-        highlights: [
-            "Live website for the downloadable YomuVerse Windows app",
-            "Interactive tour of the app's real screens, plus in-app video clips",
-            "Setup walkthrough and source guides matching the app's first-run flow",
-            "Lazy-loaded sections cut initial JS gzip from ~46kB to ~27kB"
-        ],
-        image: "/images/yomuverse-site.webp",
-        link: "https://yomuverse.vercel.app",
-        gradient: "from-[#0a1130] to-[#33408c]",
-        accentColor: "#5568e8",
-        year: "2026",
-        type: "web"
     },
     {
         title: "Stalworld Media",
