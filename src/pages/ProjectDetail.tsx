@@ -1,4 +1,4 @@
-import { ArrowLeft, Download, ExternalLink, Github, Smartphone } from 'lucide-react';
+import { ArrowLeft, Download, ExternalLink, Github, Smartphone, type LucideIcon } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import SplitText from '../components/react-bits/SplitText';
 import { findProjectBySlug, stackTags } from '../data/projects';
@@ -33,8 +33,28 @@ export default function ProjectDetail() {
     }
 
     const tags = stackTags(project.category);
-    const primaryLabel = project.type === 'app' ? 'GitHub Repo' : project.type === 'desktop' ? 'Download App' : 'View Website';
-    const PrimaryIcon = project.type === 'desktop' ? Download : project.type === 'app' ? Github : ExternalLink;
+    const actions: { label: string; href: string; icon: LucideIcon; primary?: boolean }[] = [];
+    if (project.type === 'desktop') {
+        actions.push({ label: 'Download App', href: project.downloadUrl ?? project.link, icon: Download, primary: true });
+        actions.push({ label: 'Visit Website', href: project.website ?? project.link, icon: ExternalLink });
+        if (project.githubRepo) {
+            actions.push({ label: 'GitHub Repo', href: project.githubRepo, icon: Github });
+        }
+    } else {
+        const PrimaryIcon = project.type === 'app' ? Github : ExternalLink;
+        actions.push({
+            label: project.type === 'app' ? 'GitHub Repo' : 'View Website',
+            href: project.link,
+            icon: PrimaryIcon,
+            primary: true,
+        });
+        if (project.website && project.website !== project.link) {
+            actions.push({ label: 'Visit Website', href: project.website, icon: ExternalLink });
+        }
+        if (project.githubRepo && project.githubRepo !== project.link) {
+            actions.push({ label: 'GitHub Repo', href: project.githubRepo, icon: Github });
+        }
+    }
 
     return (
         <div className="pt-10 mb-[60px]">
@@ -84,46 +104,34 @@ export default function ProjectDetail() {
                         <p className="text-text-dim leading-relaxed">{project.description}</p>
                     </div>
 
-                    <div className="mt-2 flex flex-col sm:flex-row gap-4">
-                        <a
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="relative flex items-center justify-center gap-2 px-5 py-3 text-white rounded-full font-bold text-[0.9rem] transition-all hover:scale-[1.02] overflow-hidden group/btn shadow-lg shadow-black/20 hover:shadow-xl hover:shadow-black/30"
-                            style={{ backgroundColor: project.accentColor }}
-                        >
-                            <span className="relative z-10 flex items-center gap-2 transition-transform duration-300 group-hover/btn:translate-x-1">
-                                <PrimaryIcon size={16} className="transition-transform duration-300 group-hover/btn:rotate-[-12deg] group-hover/btn:scale-110" />
-                                {primaryLabel}
-                            </span>
-                            <span
-                                className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 ease-in-out pointer-events-none"
-                                style={{
-                                    background:
-                                        'linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.25) 50%, transparent 70%)',
-                                }}
-                            />
-                        </a>
-                        {project.githubRepo && (
+                    <div className="mt-2 flex flex-col sm:flex-row sm:flex-wrap gap-4">
+                        {actions.map(({ label, href, icon: Icon, primary }) => (
                             <a
-                                href={project.githubRepo}
+                                key={label}
+                                href={href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="relative flex items-center justify-center gap-2 px-5 py-3 border border-white/10 text-white rounded-full font-bold text-[0.9rem] transition-all hover:border-white/30 hover:scale-[1.02] cursor-pointer overflow-hidden group/btn"
+                                className={
+                                    primary
+                                        ? "relative flex items-center justify-center gap-2 px-5 py-3 text-white rounded-full font-bold text-[0.9rem] transition-all hover:scale-[1.02] overflow-hidden group/btn shadow-lg shadow-black/20 hover:shadow-xl hover:shadow-black/30"
+                                        : "relative flex items-center justify-center gap-2 px-5 py-3 border border-white/10 text-white rounded-full font-bold text-[0.9rem] transition-all hover:border-white/30 hover:scale-[1.02] cursor-pointer overflow-hidden group/btn"
+                                }
+                                style={primary ? { backgroundColor: project.accentColor } : undefined}
                             >
                                 <span className="relative z-10 flex items-center gap-2 transition-transform duration-300 group-hover/btn:translate-x-1">
-                                    <Github size={16} className="transition-transform duration-300 group-hover/btn:rotate-[-12deg] group-hover/btn:scale-110" />
-                                    Source Code
+                                    <Icon size={16} className="transition-transform duration-300 group-hover/btn:rotate-[-12deg] group-hover/btn:scale-110" />
+                                    {label}
                                 </span>
                                 <span
                                     className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 ease-in-out pointer-events-none"
                                     style={{
-                                        background:
-                                            'linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%)',
+                                        background: primary
+                                            ? 'linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.25) 50%, transparent 70%)'
+                                            : 'linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%)',
                                     }}
                                 />
                             </a>
-                        )}
+                        ))}
                     </div>
                 </div>
 

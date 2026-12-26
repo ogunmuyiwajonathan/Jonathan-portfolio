@@ -126,7 +126,7 @@ export default function Works() {
                                 {/* Action Buttons */}
                                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mt-auto">
                                     <a
-                                        href={project.link}
+                                        href={project.type === "desktop" ? (project.downloadUrl ?? project.link) : project.link}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="relative flex items-center justify-center sm:justify-start gap-2 px-5 min-h-[44px] py-2.5 text-white rounded-full text-[0.85rem] sm:text-[0.8rem] font-bold transition-all duration-300 hover:scale-105 overflow-hidden group/btn shadow-lg shadow-black/20 hover:shadow-xl hover:shadow-black/30" style={{ backgroundColor: project.accentColor }}

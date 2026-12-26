@@ -12,6 +12,8 @@ export interface Project {
     type: "web" | "desktop" | "mobile" | "app";
     hidden?: boolean;
     githubRepo?: string;
+    website?: string;
+    downloadUrl?: string;
 }
 
 // The seven legacy cards ship three widths each (-300w / -600w / -full). A project
@@ -79,6 +81,9 @@ export const projects: Project[] = [
         ],
         image: "/images/yomuverse.webp",
         link: "https://yomuverse.vercel.app",
+        website: "https://yomuverse.vercel.app",
+        downloadUrl: "https://yomuverse.vercel.app/#download",
+        githubRepo: "https://github.com/ogunmuyiwajonathan/YomuVerse",
         gradient: "from-[#070b26] to-[#1c2658]",
         accentColor: "#6d7dff",
         year: "2026",
