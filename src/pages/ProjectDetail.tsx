@@ -15,10 +15,10 @@ export default function ProjectDetail() {
 
     if (!project) {
         return (
-            <div className="pt-10 mb-[60px]">
+            <div className="pt-16 mb-[60px]">
                 <button
                     onClick={goBack}
-                    className="group inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full border border-white/15 bg-[#0B0D14]/85 backdrop-blur-xl text-sm font-semibold text-white shadow-[0_4px_16px_rgba(0,0,0,0.45)] hover:bg-[#0B0D14] hover:border-white/35 transition-all"
+                    className="group inline-flex items-center gap-2 px-5 py-2.5 mb-10 rounded-full border border-white/15 bg-[#0B0D14]/95 backdrop-blur-xl text-sm font-semibold text-white shadow-[0_6px_20px_rgba(0,0,0,0.55)] hover:bg-[#0B0D14] hover:border-white/35 transition-all"
                     aria-label="Back to Works"
                 >
                     <ArrowLeft size={16} className="transition-transform duration-300 group-hover:-translate-x-1" />
@@ -57,11 +57,11 @@ export default function ProjectDetail() {
     }
 
     return (
-        <div className="pt-10 mb-[60px]">
-            <header className="mb-10">
+        <div className="pt-16 mb-[60px]">
+            <header className="mb-10 flex flex-col items-start">
                 <button
                     onClick={goBack}
-                    className="group inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full border border-white/15 bg-[#0B0D14]/85 backdrop-blur-xl text-sm font-semibold text-white shadow-[0_4px_16px_rgba(0,0,0,0.45)] hover:bg-[#0B0D14] hover:border-white/35 transition-all"
+                    className="group inline-flex items-center gap-2 px-5 py-2.5 mb-10 rounded-full border border-white/15 bg-[#0B0D14]/95 backdrop-blur-xl text-sm font-semibold text-white shadow-[0_6px_20px_rgba(0,0,0,0.55)] hover:bg-[#0B0D14] hover:border-white/35 transition-all"
                     aria-label="Back to Works"
                 >
                     <ArrowLeft size={16} className="transition-transform duration-300 group-hover:-translate-x-1" />
