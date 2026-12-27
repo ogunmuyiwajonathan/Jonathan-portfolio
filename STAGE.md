@@ -1,14 +1,14 @@
 # Stages
 
 ## Active
-- Stage: NaijaPrep v1.1.2 portfolio/CV refresh
-- Goal: portfolio + all CV versions present shipped NaijaPrep v1.1.2
-- Files in play: src/data/projects.ts, src/pages/NaijaPrep.tsx, public/Jonathan_Ogunmuyiwa_CV.pdf
-- Evidence: npm run build OK; lint 11 pre-existing errors in untouched files; main CV 1 page, with-image CV 2 pages; NaijaPrep, 11,450, v1.1.2 and repo URI verified in both PDFs
-- Next step: orchestrator visual check, then push
+- Stage: NaijaPrep v1.1.3 portfolio refresh
+- Goal: portfolio presents shipped NaijaPrep v1.1.3 (badge, APK link, copy)
+- Files in play: src/pages/NaijaPrep.tsx, src/data/projects.ts
+- Evidence: tsc typecheck OK; changes committed and pushed
+- Next step: verify Vercel deployment picks up the commit
 - Blockers: None.
-- Last update: 2026-12-26
-- History: #1 NaijaPrep v1.1.2 refresh (active)
+- Last update: 2026-12-27
+- History: #2 NaijaPrep v1.1.3 refresh (active), #1 NaijaPrep v1.1.2 refresh (done 2026-12-26)
 
 ## Unresolved
-- None.
+- CV files still describe NaijaPrep without a version string — no CV change required for v1.1.3 unless the owner asks.

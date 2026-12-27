@@ -111,13 +111,13 @@ export const projects: Project[] = [
         title: "NaijaPrep",
         category: "Native Android · JAMB UTME Prep",
         description: "Offline-first Android app for Nigerian JAMB UTME candidates — all 8 subjects, 11,450+ real past questions from 2001–2025, a full 180-question CBT mock scored /400, and an AI Study Coach that runs on the student's own API keys.",
-        fullDescription: "NaijaPrep is an offline-first native Android app for the JAMB UTME. It bundles 11,450+ real past questions from 2001–2025 across all eight subjects — Use of English plus any three of Mathematics, Physics, Chemistry, Biology, Christian Religious Knowledge, Government and Literature in English. Students sit a full 180-question, 120-minute CBT mock scored out of 400, build their own timed practice, drill topics with exam-year badges, and keep momentum with a Daily 10-question JAMB Sprint and streak. Past-question search, a mistake bank, bookmarks, flashcards, topic study guides and a 16-week study plan keep revision organised, while an AI Study Coach answers questions using the student's own API keys, stored on the device. No login, no ads and no backend; v1.1.2 cleans up the question bank by retiring outdated pre-2025 novel questions and hiding incomplete ones.",
+        fullDescription: "NaijaPrep is an offline-first native Android app for the JAMB UTME. It bundles 11,450+ real past questions from 2001–2025 across all eight subjects — Use of English plus any three of Mathematics, Physics, Chemistry, Biology, Christian Religious Knowledge, Government and Literature in English. Students sit a full 180-question, 120-minute CBT mock scored out of 400, build their own timed practice, drill topics with exam-year badges, and keep momentum with a Daily 10-question JAMB Sprint and streak. Past-question search, a mistake bank, bookmarks, flashcards, topic study guides and a 16-week study plan keep revision organised, while an AI Study Coach answers questions using the student's own API keys, stored on the device. No login, no ads and no backend; v1.1.3 adds faster flashcards, offline-first explanations and a photo-aware AI Study Coach, after v1.1.2 cleaned up the question bank by retiring outdated pre-2025 novel questions and hiding incomplete ones.",
         highlights: [
             "Offline-first native Android app (Kotlin, Jetpack Compose, Room) — no login, no ads, no backend",
             "All 8 UTME subjects with 11,450+ real past questions from 2001–2025",
             "Full CBT mock: 180 questions in 120 minutes, scored /400, plus timed practice and topic drills",
             "Daily 10-question JAMB Sprint, mistake bank, flashcards, past-question search and a 16-week plan",
-            "AI Study Coach using the student's own API keys; v1.1.2 APK ships on GitHub Releases"
+            "AI Study Coach using the student's own API keys, now photo-aware; v1.1.3 APK ships on GitHub Releases"
         ],
         image: "/images/naijaprep-icon.png",
         link: "https://github.com/ogunmuyiwajonathan/jamb-utme-prep-offline",
