@@ -8,7 +8,7 @@
 - Next step: verified — live https://jonworld.vercel.app serves bundle index-CwdLwj3j.js containing `v1.2.0` and `NaijaPrep-v1.2.0.apk` link (no v1.1.3 APK link). Stage complete; nothing pending.
 - Blockers: None.
 - Last update: 2026-12-27
-- History: #3 NaijaPrep v1.2.0 refresh (active), #2 NaijaPrep v1.1.3 refresh (done 2026-12-27), #1 NaijaPrep v1.1.2 refresh (done 2026-12-26)
+- History: #4 SEO/GEO/geo pass (done 2026-12-27), #3 NaijaPrep v1.2.0 refresh (active), #2 NaijaPrep v1.1.3 refresh (done 2026-12-27), #1 NaijaPrep v1.1.2 refresh (done 2026-12-26)
 
 ## Notes
 - CV files still describe NaijaPrep without a version string — no CV change required for v1.2.0 unless the owner asks.

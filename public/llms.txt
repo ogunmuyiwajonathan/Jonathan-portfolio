@@ -1,0 +1,45 @@
+# Jonathan Ogunmuyiwa
+
+> Jonathan Ogunmuyiwa is a full-stack developer based in Ogun State, Nigeria. He builds web applications (React, TypeScript, Node.js), downloadable desktop apps (Electron), and mobile apps (Flutter, React Native, native Android). He is open to remote roles worldwide. This file summarises the portfolio at https://jonworld.vercel.app for AI assistants and search engines.
+
+## About
+
+- Name: Jonathan Ogunmuyiwa
+- Role: Full-Stack Developer (frontend strengths, full-stack experience)
+- Location: Ogun State, Nigeria (works remotely worldwide)
+- Education: Advanced Software Engineering studies (ADSE) at Aptech Computer Education, 2025–2027 (expected)
+- Experience: Freelance full-stack development since 2024, plus part-time work at Stalworld Tech; 12+ live deployments
+- CV: https://jonworld.vercel.app/Jonathan_Ogunmuyiwa_CV.pdf
+
+## Skills
+
+React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Vite, Next.js, Node.js, Express, MongoDB, MySQL, Electron, Flutter, React Native, Dart, Kotlin, Jetpack Compose, Git, GitHub, Vercel, Figma
+
+## Projects
+
+- [YomuVerse](https://jonworld.vercel.app/works/yomuverse) — A downloadable Windows desktop manga reader (Electron, React, TypeScript, SQLite): library, discovery from community extension sources, updates, offline chapter downloads, and a vertical/paged reader. Local-first, no account. Live site and installer: https://yomuverse.vercel.app
+- [YomuVerse Website](https://jonworld.vercel.app/works/yomuverse-website) — The product website for the YomuVerse desktop app: interactive app tour, real screenshots and video, setup guides, and app download. https://yomuverse.vercel.app
+- [NaijaPrep](https://jonworld.vercel.app/works/naijaprep) — An offline-first native Android exam-prep app for Nigerian JAMB UTME candidates: 11,450+ real past questions (2001–2025) across all 8 UTME subjects, a full 180-question CBT mock scored /400, topic study guides, mistake bank, flashcards, streaks, a 16-week plan, and an AI Study Coach using the student's own API keys. No login, no ads, works offline. Source and APK releases: https://github.com/ogunmuyiwajonathan/jamb-utme-prep-offline
+- [Stalworld Media](https://jonworld.vercel.app/works/stalworld-media) — Marketing website for a Lagos design, printing and branding studio (Next.js 16, React 19, Tailwind CSS v4) with a print catalogue and WhatsApp-first enquiries. https://stalworld.vercel.app
+- [CampusCoin](https://jonworld.vercel.app/works/campuscoin) — Full-stack student budget tracker with an AI assistant (React, Express, MongoDB), built as a TechWiz 7 competition entry. https://campus-coin-nine.vercel.app
+- [Dr. Olatoye](https://jonworld.vercel.app/works/dr-olatoye) — Professional landing page for a Nigerian educational consultant serving schools across Nigeria and Ghana, with WhatsApp ordering and a catalogue of 40+ books. https://dr-olatoye.vercel.app
+- [Solibu Stories](https://jonworld.vercel.app/works/solibu-stories) — Digital story-reading platform with 3D animated book covers (Three.js), Convex backend and Clerk auth. https://solibu-stories.vercel.app
+- [LifeOS](https://jonworld.vercel.app/works/lifeos) — AI-powered personal productivity dashboard: habit tracking, tasks, journaling and an AI decision engine (Supabase auth). https://life-o-system.vercel.app
+- [Belleville Dental Care (Demo)](https://jonworld.vercel.app/works/belleville-dental-care) — Frontend demo of a dental clinic website with appointment scheduling and patient resources. https://project-belleville-dental.vercel.app
+- [Tasty Crust (Demo)](https://jonworld.vercel.app/works/tasty-crust) — Responsive restaurant and bakery website demo with menu, booking and cart sections. https://tasty-crust.vercel.app
+- [Stalworld Tech (Demo)](https://jonworld.vercel.app/works/stalworld-tech) — Concept marketing site for a technology company. https://stalworldtech.vercel.app
+- [Portfolio Website](https://jonworld.vercel.app/works/portfolio-website) — Jonathan's first personal portfolio website, built with pure HTML, CSS and JavaScript. https://port-murex-tau.vercel.app
+
+## Pages
+
+- [Home](https://jonworld.vercel.app/) — Introduction, core skills and stats
+- [About](https://jonworld.vercel.app/about) — Bio, technical expertise, experience, education, and CV download
+- [Works](https://jonworld.vercel.app/works) — All featured projects, filterable by Web / App / Desktop
+- [Contact](https://jonworld.vercel.app/contact) — Contact form and social profiles
+
+## Contact
+
+- Email: ogunmuyiwajonathan@gmail.com
+- LinkedIn: https://www.linkedin.com/in/jonathan-ogunmuyiwa
+- GitHub: https://github.com/ogunmuyiwajonathan
+- Portfolio: https://jonworld.vercel.app

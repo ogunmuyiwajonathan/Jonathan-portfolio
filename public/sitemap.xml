@@ -3,21 +3,45 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://jonworld.vercel.app/</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://jonworld.vercel.app/about</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jonworld.vercel.app/works</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+        <image:loc>https://jonworld.vercel.app/images/yomuverse.webp</image:loc>
+        <image:title>YomuVerse</image:title>
+      </image:image>
+      <image:image>
+        <image:loc>https://jonworld.vercel.app/images/yomuverse-site.webp</image:loc>
+        <image:title>YomuVerse Website</image:title>
+      </image:image>
+      <image:image>
+        <image:loc>https://jonworld.vercel.app/images/naijaprep-icon.png</image:loc>
+        <image:title>NaijaPrep</image:title>
+      </image:image>
+      <image:image>
+        <image:loc>https://jonworld.vercel.app/images/stalworld-full.webp</image:loc>
+        <image:title>Stalworld Media</image:title>
+      </image:image>
+      <image:image>
+        <image:loc>https://jonworld.vercel.app/images/campuscoin.webp</image:loc>
+        <image:title>CampusCoin</image:title>
+      </image:image>
+      <image:image>
+        <image:loc>https://jonworld.vercel.app/images/drolatoye-full.webp</image:loc>
+        <image:title>Dr. Olatoye</image:title>
+      </image:image>
       <image:image>
         <image:loc>https://jonworld.vercel.app/images/solibu-full.webp</image:loc>
         <image:title>Solibu Stories</image:title>
@@ -42,19 +66,83 @@
         <image:loc>https://jonworld.vercel.app/images/port-full.webp</image:loc>
         <image:title>Portfolio Website</image:title>
       </image:image>
-      <image:image>
-        <image:loc>https://jonworld.vercel.app/images/drolatoye-full.webp</image:loc>
-        <image:title>Dr. Olatoye</image:title>
-      </image:image>
-      <image:image>
-        <image:loc>https://jonworld.vercel.app/images/campuscoin.webp</image:loc>
-        <image:title>CampusCoin</image:title>
-      </image:image>
+  </url>
+  <url>
+    <loc>https://jonworld.vercel.app/works/naijaprep</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jonworld.vercel.app/contact</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jonworld.vercel.app/works/yomuverse</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jonworld.vercel.app/works/yomuverse-website</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jonworld.vercel.app/works/stalworld-media</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jonworld.vercel.app/works/campuscoin</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jonworld.vercel.app/works/dr-olatoye</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jonworld.vercel.app/works/solibu-stories</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jonworld.vercel.app/works/lifeos</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jonworld.vercel.app/works/belleville-dental-care</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jonworld.vercel.app/works/tasty-crust</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jonworld.vercel.app/works/stalworld-tech</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jonworld.vercel.app/works/portfolio-website</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
